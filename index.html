@@ -17,6 +17,7 @@
   --h-borde:#AEB3B4; --h-t:#80878B; --linea:#8A9095;
   --hip-fondo:#FBF3D9; --hip-tinta:#6B4B00; --hip-borde:#C9A02E;
   --mor:#6B3FA0; --mor-fondo:#F4EFFA; --mor-tinta:#4A2A75;
+  --nar:#D9620F; --nar-claro:#F2A867; --nar-fondo:#FDF3EA; --nar-tinta:#8A3E08;
   --cri:#2F6E8A; --cri-fondo:#EAF3F7; --cri-tinta:#1F4A5E;
   --ab4:#8E2C3A; --ab5:#A9781B; --ab6:#3E5C76; --ab7:#B5562E;
   --sombra:0 10px 34px rgba(20,28,34,.16);
@@ -29,6 +30,7 @@
 --h-borde:#5A6066; --h-t:#8A9197; --linea:#7A8188;
 --hip-fondo:#33290C; --hip-tinta:#F0D68A; --hip-borde:#8A6D1B;
 --mor:#B9A3EE; --mor-fondo:#2A2440; --mor-tinta:#DDD2F7;
+--nar:#F08A3C; --nar-claro:#A8683A; --nar-fondo:#3A2A1E; --nar-tinta:#F6C9A2;
 --cri:#7FB6CF; --cri-fondo:#16303B; --cri-tinta:#CFE6F0;
 --ab4:#DC7C8A; --ab5:#D9AA4E; --ab6:#8FB0CC; --ab7:#E69068;
 --sombra:0 10px 34px rgba(0,0,0,.55);
@@ -40,6 +42,7 @@
 --h-borde:#5A6066; --h-t:#8A9197; --linea:#7A8188;
 --hip-fondo:#33290C; --hip-tinta:#F0D68A; --hip-borde:#8A6D1B;
 --mor:#B9A3EE; --mor-fondo:#2A2440; --mor-tinta:#DDD2F7;
+--nar:#F08A3C; --nar-claro:#A8683A; --nar-fondo:#3A2A1E; --nar-tinta:#F6C9A2;
 --cri:#7FB6CF; --cri-fondo:#16303B; --cri-tinta:#CFE6F0;
 --ab4:#DC7C8A; --ab5:#D9AA4E; --ab6:#8FB0CC; --ab7:#E69068;
 --sombra:0 10px 34px rgba(0,0,0,.55);
@@ -131,6 +134,8 @@ main{position:relative;flex:1;min-height:0;overflow:hidden}
 .caja:not(.hip) .hl{fill:var(--mor)}
 .caja .hl .art{fill:var(--mor)} .caja .hl .crt{fill:var(--cri)}
 .caja rect.ar{fill:none;stroke:var(--mor);stroke-width:1.2;stroke-dasharray:none}
+.caja rect.og{fill:none;stroke:var(--nar-claro);stroke-width:1.3;stroke-dasharray:none}
+.caja rect.og.fuerte{stroke:var(--nar);stroke-width:3}
 .caja.crianza rect{fill:var(--cri-fondo);stroke:var(--cri);stroke-width:1.5;stroke-dasharray:6 3}
 .caja.crianza .n,.caja.crianza .z{fill:var(--cri-tinta)} .caja.crianza .a,.caja.crianza .d{fill:var(--cri)}
 .caja.crianza .hl{fill:var(--hip-tinta)}
@@ -183,6 +188,8 @@ main{position:relative;flex:1;min-height:0;overflow:hidden}
 #leyenda .mhip{background:var(--hip-fondo);border-color:var(--hip-borde);border-style:dotted}
 #leyenda .mh{border-color:var(--h-borde);border-style:dashed}
 #leyenda .mar{border:3px double var(--mor);background:var(--panel)}
+#leyenda .mog{border:1.5px solid var(--nar-claro);background:var(--panel)}
+#leyenda .mogf{border:3px solid var(--nar);background:var(--panel)}
 #leyenda .mcr{background:var(--cri-fondo);border:1.5px dashed var(--cri)}
 #leyenda .mt{border:0;width:28px;height:auto;font-style:normal;font-weight:600;text-align:center}
 #leyenda .ml{border:0;height:0;border-top:2px solid var(--ab6);border-radius:0}
@@ -213,6 +220,14 @@ mark{background:var(--bg-mark,#FBE7A1);color:inherit;border-radius:2px;padding:0
 .pb-filtros button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--panel)}
 .pb-filtros .sep{width:1px;height:16px;background:var(--raya);margin:0 3px}
 .pb-ayuda,.pb-nota,.pb-vacio{font-size:13px;color:var(--tinta2);margin:6px 0 10px}
+.pb-total{font-size:13px;color:var(--tinta2);margin:12px 0 0}
+.pt{display:block;font-size:11.5px;color:var(--tinta2);margin-top:3px}
+.pb-mas{display:block;margin:6px 0 4px;padding:6px 12px;border:1px solid var(--raya);border-radius:16px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.pb-mas:hover{background:var(--banda)}
+.pb-resumen{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--banda);font-size:13px;line-height:1.5}
+.pb-resumen p{margin:2px 0}
+.pb-resumen b{font-weight:600}
+.pb-enlace{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .pb-nota{border-top:1px solid var(--raya);padding-top:10px;margin-top:16px}
 .pb-consultas li{margin:0 0 8px}
 .pb-consultas button{width:100%;text-align:left;border:1px solid var(--raya);background:none;border-radius:9px;padding:10px 12px}
@@ -242,6 +257,9 @@ mark{background:var(--bg-mark,#FBE7A1);color:inherit;border-radius:2px;padding:0
 .marca.verde{background:var(--v-fill);border-color:var(--v-borde);color:var(--v-t1)}
 .marca.hip{background:var(--hip-fondo);border-color:var(--hip-borde);color:var(--hip-tinta)}
 .marca.gris{background:var(--g-fill);border-color:var(--g-borde);color:var(--g-t1)}
+.marca.gitano{background:var(--nar-fondo);border-color:var(--nar-claro);color:var(--nar-tinta);border-radius:8px;line-height:1.4}
+.marca.gitano.fuerte{border:2px solid var(--nar)}
+.marca.gitano small{display:block;margin-top:4px;opacity:.85}
 .marca.ambas{background:var(--mor-fondo);border-color:var(--mor);color:var(--mor-tinta);border-radius:8px;line-height:1.4}
 .marca.crianza{background:var(--cri-fondo);border-color:var(--cri);color:var(--cri-tinta);border-radius:8px;line-height:1.4}
 #verasc{margin:12px 0 0;width:100%;border:1px solid var(--tinta);background:none;border-radius:7px;padding:7px 12px;font-size:14px}
@@ -333,6 +351,10 @@ body.modo-persona .controles>:not(#btn-modo):not(#btn-ley){display:none}
 .mc.cri{background:var(--cri-fondo);border:1.5px dashed var(--cri);color:var(--cri-tinta)}
 .mc.rem{background:var(--mor-fondo);border:1.5px dotted var(--mor);color:var(--mor-tinta)}
 .mc.ar{box-shadow:0 0 0 2px var(--fondo),0 0 0 3.2px var(--mor)}
+.mc.og{box-shadow:0 0 0 2px var(--fondo),0 0 0 3.3px var(--nar-claro)}
+.mc.ogf{box-shadow:0 0 0 2px var(--fondo),0 0 0 5px var(--nar)}
+.mc.ar.og{box-shadow:0 0 0 2px var(--fondo),0 0 0 3.2px var(--mor),0 0 0 5px var(--fondo),0 0 0 6.3px var(--nar-claro)}
+.mc.ar.ogf{box-shadow:0 0 0 2px var(--fondo),0 0 0 3.2px var(--mor),0 0 0 5px var(--fondo),0 0 0 8px var(--nar)}
 .mc.raiz{border-width:2.4px;border-color:var(--tinta);max-width:240px;justify-self:center;width:100%}
 .mn{font-size:12.5px;max-width:100%;overflow-wrap:anywhere}
 .ma{font-size:10.5px;max-width:100%;overflow-wrap:anywhere}
@@ -462,6 +484,8 @@ body.modo-persona .controles>:not(#btn-modo):not(#btn-ley){display:none}
       <li><i class="mg"></i>Citado en documento de un descendiente u oral</li>
       <li><i class="mhip"></i>Hipótesis sin documento</li>
       <li><i class="mar"></i>Antepasado por las dos ramas, o por dos caminos de la misma rama (implex): se dibuja dos veces</li>
+      <li><i class="mog"></i>Origen gitano: hipótesis o indicio</li>
+      <li><i class="mogf"></i>Origen gitano documentado</li>
       <li><i class="mcr"></i>Padre o madre de crianza (no son antepasados)</li>
       <li><i class="mh"></i>Padres pendientes</li>
       <li><i class="ml"></i>Color de las líneas: el abuelo del que viene esa rama</li>
@@ -749,7 +773,7 @@ function svgCaja(c) {
   const cls = 'caja ' + (p.hip ? 'hip' : p.verde ? 'verde' : 'gris') + (estado.sel === p.id ? ' sel' : '') + (estado.ancla === p.id ? ' ancla' : '');
   const par = parentesco(p)[0];
   return `<g class="${cls}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(nombreCompleto(p) + (par ? ', ' + par.toLowerCase() : '') + '. Abrir ficha')}">` +
-    ((p.ambas || p.implex) ? `<rect class="ar" x="${x - 3}" y="${c.y - 3}" width="${BW + 6}" height="${BH + 6}" rx="10"/>` : '') + rect + sosa + ((p.hip || p.ambas || p.implex) ? `<text class="hl" x="${c.cx}" y="${c.y - 5}" text-anchor="middle">${p.hip ? 'HIPÓTESIS' : ''}${p.hip && (p.ambas || p.implex) ? ' · ' : ''}${p.ambas ? '<tspan class="art">⇄ AMBAS RAMAS</tspan>' : (p.implex ? `<tspan class="art">⇄ ${p.hip ? 'IMPLEX' : 'MISMA PERSONA (implex)'}</tspan>` : '')}</text>` : '') + lin.map((l, i) => texto(l[0], l[1], c.cx, ym + offs[i], i === 0 && typeof c.sosa === 'number' && lin.length === 3 ? BW - 2 * (14 + String(c.sosa).length * 5.8) : 0)).join('') + lejos + '</g>';
+    ((p.ambas || p.implex) ? `<rect class="ar" x="${x - 3}" y="${c.y - 3}" width="${BW + 6}" height="${BH + 6}" rx="10"/>` : '') + bordeGitano(p, x, c.y) + rect + sosa + ((p.hip || p.ambas || p.implex) ? `<text class="hl" x="${c.cx}" y="${c.y - 5}" text-anchor="middle">${p.hip ? 'HIPÓTESIS' : ''}${p.hip && (p.ambas || p.implex) ? ' · ' : ''}${p.ambas ? '<tspan class="art">⇄ AMBAS RAMAS</tspan>' : (p.implex ? `<tspan class="art">⇄ ${p.hip ? 'IMPLEX' : 'MISMA PERSONA (implex)'}</tspan>` : '')}</text>` : '') + lin.map((l, i) => texto(l[0], l[1], c.cx, ym + offs[i], i === 0 && typeof c.sosa === 'number' && lin.length === 3 ? BW - 2 * (14 + String(c.sosa).length * 5.8) : 0)).join('') + lejos + '</g>';
 }
 function svgBoton(b) {
   const quien = esc(nombreDe(b.de)), arriba = b.clave[0] === 'a';
@@ -1098,7 +1122,7 @@ function abrirFicha(id, mismo) {
     ((p.det || p.sosa) ? `<p class="vida">${esc([p.det, p.sosa ? 'Sosa ' + p.sosa : ''].filter(Boolean).join(' · '))}</p>` : '') + '</div>' +
     '<button type="button" id="cerrar" aria-label="Cerrar la ficha"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="cuerpo">');
   h.push('<div class="marcas">' + (p.hip ? '<span class="marca hip">Hipótesis sin documento que la pruebe</span>' : `<span class="marca ${p.verde ? 'verde' : 'gris'}">${p.verde ? 'Con documento propio' : 'Citado en documento ajeno u oral'}</span>`) +
-    (p.vivo ? '<span class="marca">Persona viva</span>' : '') + (p.ambas ? `<span class="marca ambas">⇄ ${esc(p.ambas)}</span>` : '') + (p.implex ? `<span class="marca ambas">⇄ ${esc(p.implex)}</span>` : '') + (p.remite ? `<span class="marca ${p.remite.tipo === 'crianza' ? 'crianza' : 'ambas'}">${p.remite.tipo === 'crianza' ? '' : '⇄ '}${esc(p.remite.texto)}</span>` : '') + '</div>');
+    (p.vivo ? '<span class="marca">Persona viva</span>' : '') + (p.ambas ? `<span class="marca ambas">⇄ ${esc(p.ambas)}</span>` : '') + (p.gitano ? `<span class="marca gitano${gitanoDoc(p) ? ' fuerte' : ''}"><b>Origen gitano · ${esc(p.gitano.nivel || '')}</b>${p.gitano.motivo ? '. ' + esc(p.gitano.motivo) : ''}${p.gitano.fuentes ? `<small>Fuentes: ${esc(p.gitano.fuentes)}</small>` : ''}${p.gitano.decision ? `<small>${esc(p.gitano.decision)}</small>` : ''}</span>` : '') + (p.implex ? `<span class="marca ambas">⇄ ${esc(p.implex)}</span>` : '') + (p.remite ? `<span class="marca ${p.remite.tipo === 'crianza' ? 'crianza' : 'ambas'}">${p.remite.tipo === 'crianza' ? '' : '⇄ '}${esc(p.remite.texto)}</span>` : '') + '</div>');
   if (elegible(id) && estado.raiz !== id) h.push(`<button type="button" id="verasc" data-raiz="${id}">Ver sus antepasados</button>`);
   if (estado.ancla) h.push(`<p class="aviso">No tiene caja propia: el árbol dibuja la línea directa. Queda señalado con borde discontinuo su familiar más cercano, ${ref(estado.ancla)}.</p>`);
   const pareja = P.get(p.conyuge);
@@ -1273,7 +1297,7 @@ vivos.addEventListener('change', () => {
 // solicitudes, número Sosa e identificador. Varias palabras: tienen que estar todas. «"frase exacta"» entre comillas.
 // Un año (1834) o un tramo (1840-1850) se buscan en todas las fechas y textos.
 const panel = $('#panel-busq'), pbCuerpo = $('#pb-cuerpo'), pbCab = $('#pb-cab');
-const pb = { modo: null, filtroTipo: 'todos', filtroRama: 'ambas', soloHip: false, res: [], cursor: -1, terminos: [] };
+const pb = { modo: null, filtroTipo: 'todos', filtroRama: 'ambas', soloHip: false, res: [], cursor: -1, terminos: [], abiertos: new Set() };
 const CAMPOS = [];                       // índice: por persona, lista de [etiqueta, texto, textoLlano]
 const anyos = s => { const r = []; (s || '').replace(/\b(1[0-9]{3}|20[0-9]{2})(?:\s*[-–]\s*(\d{2,4}))?\b/g, (m, a, b) => {
   const x = +a; let y = x; if (b) y = b.length === 4 ? +b : +(a.slice(0, 4 - b.length) + b); if (y < x) y = x; r.push([x, y]); return m; }); return r; };
@@ -1337,16 +1361,45 @@ function pasaFiltros(p) {
   return true;
 }
 const ordenar = (a, b) => ((a.p.sosa || 1e9) - (b.p.sosa || 1e9)) || (llano(nombreCompleto(a.p)) < llano(nombreCompleto(b.p)) ? -1 : 1);
+// resultados agrupados (05/12/2026): cada persona sale una sola vez, en el grupo del campo donde mejor coincide
+const GRUPOS_BUSQ = [
+  ['per', 'Personas', et => et === 'Nombre' || et === 'Identificador' || et === 'Número Sosa'],
+  ['lug', 'Fechas y lugares', et => /^(Nacimiento|Matrimonio|Defunción|Domicilio)$/.test(et)],
+  ['ofi', 'Oficios', et => et === 'Profesión'],
+  ['fue', 'Fuentes', et => et.startsWith('Fuente')],
+  ['not', 'Notas', et => et.startsWith('Nota')],
+  ['sol', 'Solicitudes', et => et === 'Solicitud']];
+const grupoDe = et => Math.max(0, GRUPOS_BUSQ.findIndex(g => g[2](et)));
+const LETRA = /[a-z0-9ñ]/;
+// calidad de la coincidencia: 3 palabra entera, 2 principio de palabra, 1 dentro de una palabra
+function calidad(l, k, n) {
+  if (k < 0) return 0;
+  const antes = k > 0 && LETRA.test(l[k - 1]), despues = k + n < l.length && LETRA.test(l[k + n]);
+  return antes ? 1 : despues ? 2 : 3;
+}
 function buscarTexto(q0) {
   const tks = trocear(q0); pb.terminos = tks.filter(t => t.tipo === 'txt' || t.tipo === 'frase' || (t.tipo === 'num' && t.v.length === 4)).map(t => t.v);
   const r = [];
   for (const [p, c] of CAMPOS) {
     if (oculta(p) || (DATA.sinVivos && p.vivo)) continue;
-    const m = []; let ok = true;
-    for (const tk of tks) { const x = coincide(tk, p, c); if (!x) { ok = false; break; } m.push(x); }
-    if (ok) r.push({ p, m });
+    const m = []; let ok = true, g = 0, pts = 0;
+    for (const tk of tks) {
+      const x = coincide(tk, p, c); if (!x) { ok = false; break; }
+      m.push(x); g = Math.max(g, grupoDe(x[0]));
+      // la mejor calidad del término en el campo elegido
+      if (tk.tipo === 'txt' || tk.tipo === 'frase') { const l = llano(x[1]); let k = l.indexOf(tk.v), best = 0; while (k >= 0) { best = Math.max(best, calidad(l, k, tk.v.length)); k = l.indexOf(tk.v, k + 1); } pts += best; }
+      else pts += 3;
+    }
+    if (!ok) continue;
+    // en qué otros grupos aparece también (para la marca «también en…»)
+    const tam = new Map();
+    for (const [et, , l] of c) {
+      const gi = grupoDe(et); if (gi === g) continue;
+      if (pb.terminos.some(t => l.includes(t))) tam.set(gi, (tam.get(gi) || 0) + 1);
+    }
+    r.push({ p, m, g, pts, tam });
   }
-  return r.sort(ordenar);
+  return r.sort((a, b) => (a.g - b.g) || (b.pts - a.pts) || ordenar(a, b));
 }
 // ---- consulta: quién vivía en un lugar en un año ----
 function vidaDe(p) {
@@ -1428,9 +1481,19 @@ function filtrosHTML() {
     '<span class="sep"></span>' + b('fr', 'ambas', 'Las dos ramas', pb.filtroRama === 'ambas') + b('fr', 'materna', 'Materna', pb.filtroRama === 'materna') + b('fr', 'paterna', 'Paterna', pb.filtroRama === 'paterna') +
     '<span class="sep"></span>' + b('fh', '1', 'Solo hipótesis', pb.soloHip) + '</div>';
 }
+// marca en un texto las palabras buscadas (sin tener en cuenta tildes ni mayúsculas)
+function marcarTexto(t) {
+  const ch = [...t], l = ch.map(c => llano(c));
+  if (!pb.terminos.length || l.some(x => x.length !== 1)) return esc(t);
+  const L = l.join(''), on = new Array(ch.length).fill(false);
+  for (const w of pb.terminos) { if (!w) continue; let k = L.indexOf(w); while (k >= 0) { for (let j = k; j < k + w.length; j++) on[j] = true; k = L.indexOf(w, k + 1); } }
+  let o = '', dentro = false;
+  ch.forEach((c, j) => { if (on[j] !== dentro) { o += on[j] ? '<mark>' : '</mark>'; dentro = on[j]; } o += esc(c); });
+  return o + (dentro ? '</mark>' : '');
+}
 function filaRes(x, i, extra) {
   const p = x.p, par = parentesco(p).filter(Boolean).join(' · ');
-  return `<li role="option" id="pr${i}" data-i="${i}" aria-selected="${i === pb.cursor}" class="${p.hip ? 'hip' : ''}"><span class="pn">${esc(nombreCompleto(p))}${p.sosa ? `<i>${p.sosa}</i>` : ''}</span>` +
+  return `<li role="option" id="pr${i}" data-i="${i}" aria-selected="${i === pb.cursor}" class="${p.hip ? 'hip' : ''}"><span class="pn"><span>${x.g === 0 ? marcarTexto(nombreCompleto(p)) : esc(nombreCompleto(p))}</span>${p.sosa ? `<i>${p.sosa}</i>` : ''}</span>` +
     (par ? `<span class="pp">${esc(par)}</span>` : '') + (extra || '') + '</li>';
 }
 function lista(titulo, arr, extra) {
@@ -1439,6 +1502,37 @@ function lista(titulo, arr, extra) {
   return `<h3>${esc(titulo)} <i>${f.length}</i></h3>` + (f.length ? '<ul role="listbox">' + v.map((x, i) => filaRes(x, base + i, extra(x))).join('') + '</ul>' : '<p class="pb-vacio">Nadie con estos filtros.</p>') +
     (f.length > MAX ? `<p class="pb-vacio">Y ${f.length - MAX} más: afina la búsqueda o usa los filtros.</p>` : '');
 }
+const POR_GRUPO = 5;
+const NOMBRE_TAM = ['nombre', 'fechas y lugares', 'oficios', 'fuentes', 'notas', 'solicitudes'];
+function tambien(x) {
+  if (!x.tam || !x.tam.size) return '';
+  const t = [...x.tam].sort((a, b) => a[0] - b[0]).map(([gi, n]) => gi === 0 ? 'nombre' : `${NOMBRE_TAM[gi]} (${n})`);
+  return `<span class="pt">También en ${t.join(', ')}</span>`;
+}
+function gruposBusq(q0, r) {
+  const f = r.filter(x => pasaFiltros(x.p));
+  if (!f.length) return `<h3>«${esc(q0)}» <i>0</i></h3>` + (r.length ? '<p class="pb-vacio">Nadie con estos filtros.</p>' : '');
+  const out = [`<p class="pb-total">«${esc(q0)}» · ${f.length} ${f.length === 1 ? 'persona' : 'personas'}</p>`];
+  GRUPOS_BUSQ.forEach(([k, tit], gi) => {
+    const v = f.filter(x => x.g === gi); if (!v.length) return;
+    const abierto = pb.abiertos.has(k), ver = abierto ? v.slice(0, MAX) : v.slice(0, POR_GRUPO), base = pb.res.length;
+    pb.res.push(...ver);
+    out.push(`<h3>${esc(tit)} <i>${v.length}</i></h3><ul role="listbox">` + ver.map((x, i) => filaRes(x, base + i, extraM(x) + tambien(x))).join('') + '</ul>' +
+      (v.length > ver.length ? `<button type="button" class="pb-mas" data-grupo="${k}">${abierto ? `Y ${v.length - ver.length} más: afina la búsqueda` : `Ver los ${v.length}`}</button>` : ''));
+  });
+  return out.join('');
+}
+// resumen arriba cuando lo buscado es un apellido o un lugar
+function resumenBusq(q0, r) {
+  const tks = trocear(q0); if (tks.length !== 1 || tks[0].tipo !== 'txt' || tks[0].v.length < 3) return '';
+  const v = tks[0].v, ent = new RegExp('(^|[^a-z0-9ñ])' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9ñ]|$)'), h = [];
+  const ape = DATA.personas.filter(p => !(oculta(p) || (DATA.sinVivos && p.vivo)) && [p.ap1, p.ap2].some(a => a && ent.test(llano(a.replace(/[\[\]]/g, ''))))).length;
+  if (ape >= 2) h.push(`<b>${esc(q0)}</b>: apellido de ${ape} personas del árbol`);
+  const lug = LUGARES.find(l => llano(l) === v);
+  if (lug) { const n = DATA.personas.filter(p => [p.nac[1], p.mat[1], p.def[1], ...p.dom].some(x => x && ent.test(llano(x)))).length;
+    h.push(`<b>${esc(lug)}</b>: lugar de ${n} personas · <button type="button" class="pb-enlace" data-vivian="${esc(lug)}">Quién vivía allí en un año</button>`); }
+  return h.length ? '<div class="pb-resumen">' + h.map(x => `<p>${x}</p>`).join('') + '</div>' : '';
+}
 const extraM = x => x.m.filter(m => m[0] !== 'Nombre').slice(0, 2).map(m => `<span class="pm"><b>${esc(m[0])}</b> ${trozo(m[1], m[2], m[3])}</span>`).join('');
 function pintarPanel() {
   pb.res = []; pb.cursor = -1;
@@ -1446,7 +1540,7 @@ function pintarPanel() {
   if (pb.modo === 'texto' && q0) {
     const r = buscarTexto(q0);
     pbCab.textContent = 'Resultados';
-    h.push(filtrosHTML(), lista(`«${q0}»`, r, extraM));
+    h.push(filtrosHTML(), resumenBusq(q0, r), gruposBusq(q0, r));
     if (!r.length) h.push('<p class="pb-vacio">Nadie con todas esas palabras. Prueba con menos palabras o sin tildes.</p>');
   } else if (pb.modo === 'vivian') {
     pbCab.textContent = 'Quién vivía en un lugar y un año';
@@ -1496,7 +1590,7 @@ function elegir(i) {
   irA(x.p.id);
 }
 let espera2 = null;
-q.addEventListener('input', () => { clearTimeout(espera2); espera2 = setTimeout(() => { pb.modo = q.value.trim() ? 'texto' : null; abrirPanel(); }, 160); });
+q.addEventListener('input', () => { pb.abiertos.clear(); clearTimeout(espera2); espera2 = setTimeout(() => { pb.modo = q.value.trim() ? 'texto' : null; abrirPanel(); }, 160); });
 q.addEventListener('focus', () => { if (panel.hidden) abrirPanel(q.value.trim() ? 'texto' : pb.modo); });
 q.addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); if (pb.res.length) elegir(Math.max(pb.cursor, 0)); }
@@ -1512,6 +1606,8 @@ $('#pb-cerrar').addEventListener('click', () => { cerrarPanel(); aplicar(false);
 panel.addEventListener('click', e => {
   const li = e.target.closest('li[data-i]'); if (li) return elegir(+li.dataset.i);
   const c = e.target.closest('[data-consulta]'); if (c) { q.value = ''; return abrirPanel(c.dataset.consulta || null); }
+  const gm = e.target.closest('[data-grupo]'); if (gm) { pb.abiertos.add(gm.dataset.grupo); const s = pbCuerpo.scrollTop; pintarPanel(); pbCuerpo.scrollTop = s; return; }
+  const vv = e.target.closest('[data-vivian]'); if (vv) { pb.lugar = vv.dataset.vivian; pb.anyo = ''; q.value = ''; return abrirPanel('vivian'); }
   const f = e.target.closest('[data-ft],[data-fr],[data-fh]');
   if (f) { if (f.dataset.ft) pb.filtroTipo = f.dataset.ft; if (f.dataset.fr) pb.filtroRama = f.dataset.fr; if (f.dataset.fh) pb.soloHip = !pb.soloHip; const s = pbCuerpo.scrollTop; pintarPanel(); pbCuerpo.scrollTop = s; }
 });
@@ -1567,6 +1663,14 @@ function cuantosArriba(p) {
   if (p.sosa) { let c = 0; const g0 = gen(p.sosa); for (const n of BYSOSA.keys()) { const d = gen(n) - g0; if (d > 0 && (n >> d) === p.sosa) c++; } return c; }
   return cIds([p.padre, p.madre]).size;
 }
+// origen gitano («origen_gitano»): segundo borde exterior naranja, fino y claro si es hipótesis o indicio, grueso si está documentado;
+// por fuera del morado de «ambas ramas» cuando la persona lleva los dos
+const gitanoDoc = p => p.gitano && /^documentad/i.test(p.gitano.nivel || '');
+function bordeGitano(p, x, y) {
+  if (!p.gitano) return '';
+  const d = (p.ambas || p.implex) ? 7 : 3, g = gitanoDoc(p);
+  return `<rect class="og${g ? ' fuerte' : ''}" x="${x - d}" y="${y - d}" width="${BW + 2 * d}" height="${BH + 2 * d}" rx="${8 + d}"/>`;
+}
 function cajaMovil(x, i, raiz) {
   if (!x) return '<span class="mc vacio" aria-hidden="true"></span>';
   if (x.hueco) return `<span class="mc hueco">${i % 2 ? 'Madre' : 'Padre'}<br>pendiente</span>`;
@@ -1574,6 +1678,7 @@ function cajaMovil(x, i, raiz) {
   if (oculta(p)) return '<span class="mc anon">Persona viva</span>';
   const cls = ['mc', x.tipo === 'cri' ? 'cri' : x.tipo === 'rem' ? 'rem' : p.hip ? 'hip' : p.verde ? 'verde' : 'gris'];
   if (p.ambas || p.implex) cls.push('ar');
+  if (p.gitano) cls.push(gitanoDoc(p) ? 'ogf' : 'og');
   if (raiz) cls.push('raiz');
   const tag = x.tipo === 'cri' ? 'De crianza' : x.tipo === 'rem' ? 'Ambas ramas · hipótesis' : p.ambas ? (p.hip ? 'Hipótesis · ambas ramas' : 'Ambas ramas') : p.implex ? 'Misma persona' : p.hip ? 'Hipótesis' : '';
   const arriba = raiz ? 0 : cuantosArriba(p), sube = !raiz && elegible(p.id);
